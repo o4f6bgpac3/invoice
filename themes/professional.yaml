@@ -1,0 +1,94 @@
+# Professional theme - Sophisticated, modern design
+name: "Professional"
+description: "Sophisticated design with modern typography and professional color palette"
+
+colors:
+  # Primary colors
+  primary: "#1E40AF"        # Professional blue
+  secondary: "#6366F1"      # Accent indigo
+  success: "#059669"        # Success green
+  
+  # Background colors
+  background: "#FFFFFF"
+  surface: "#F8FAFC"        # Light gray surface
+  surface_elevated: "#F1F5F9" # Slightly darker surface
+  
+  # Border colors
+  border: "#E2E8F0"
+  border_light: "#F1F5F9"
+  border_dark: "#CBD5E1"
+  
+  # Text colors
+  text: "#0F172A"           # Dark slate
+  text_secondary: "#475569" # Medium slate
+  text_muted: "#64748B"     # Light slate
+  
+  # Table colors
+  table_header: "#F8FAFC"
+  table_row_alt: "#F9FAFB"
+  
+  # Accent colors
+  accent: "#1E40AF"
+  accent_light: "#DBEAFE"
+  accent_dark: "#1E3A8A"
+
+typography:
+  # Modern font stack with fallbacks
+  primary: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif"
+  secondary: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  monospace: "'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace"
+  
+  # Font sizes
+  heading_large: "32px"
+  heading: "24px"
+  subheading: "18px"
+  body: "14px"
+  body_small: "12px"
+  caption: "11px"
+  
+  # Font weights
+  weight_light: "300"
+  weight_normal: "400"
+  weight_medium: "500"
+  weight_semibold: "600"
+  weight_bold: "700"
+
+layout:
+  # Page structure
+  page_margin: "32px"
+  content_max_width: "800px"
+  section_spacing: "32px"
+  element_spacing: "16px"
+  line_height: "1.5"
+  line_height_tight: "1.25"
+  
+  # Border radius for modern look
+  border_radius: "8px"
+  border_radius_small: "4px"
+  border_radius_large: "12px"
+  
+  # Shadows for depth
+  shadow_small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)"
+  shadow_medium: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
+  shadow_large: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
+
+table:
+  border_width: "1px"
+  cell_padding: "12px"
+  cell_padding_compact: "8px"
+  header_font_weight: "600"
+  row_hover_color: "#F8FAFC"
+  
+logo:
+  max_width: "180px"
+  max_height: "72px"
+  position: "top-left"
+
+# Invoice-specific styling
+invoice:
+  header_background: "linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%)"
+  header_text_color: "#FFFFFF"
+  number_highlight: "#1E40AF"
+  status_paid: "#059669"
+  status_unpaid: "#DC2626"
+  status_overdue: "#EA580C"

@@ -1,0 +1,36 @@
+# Binaries
+invoice
+invoice.exe
+
+# Go build artifacts
+*.so
+*.dylib
+*.dll
+*.test
+*.out
+
+# Invoice files (sensitive client data)
+invoices/
+*.html
+*.pdf
+
+# Environment configuration
+.env
+
+# Billing records (sensitive data) - legacy location
+records/*.json
+records/*.yaml
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp

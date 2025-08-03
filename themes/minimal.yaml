@@ -1,0 +1,30 @@
+# Minimal theme - Ultra-clean, ink-conservative design
+name: "Minimal"
+description: "Ultra-minimal design for maximum ink conservation"
+
+colors:
+  background: "#FFFFFF"
+  text: "#000000"
+  secondary_text: "#333333"
+  accent: "#000000"      # Black for minimal ink usage
+  border: "#CCCCCC"
+  table_header: "#F9F9F9"
+  
+fonts:
+  primary: "Arial, sans-serif"
+  secondary: "Arial, sans-serif"
+  
+layout:
+  page_margin: "30px"
+  section_spacing: "15px"
+  line_height: "1.3"
+  
+table:
+  border_width: "1px"
+  cell_padding: "6px"
+  header_font_weight: "bold"
+  
+logo:
+  max_width: "120px"
+  max_height: "50px"
+  position: "top-left"

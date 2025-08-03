@@ -1,0 +1,36 @@
+# Simple hourly invoice example
+# Minimal configuration for basic hourly billing
+
+currency: "GBP"
+
+company:
+  name: "Acme Solutions"
+  email: "example@acme.com"
+  address: |
+    123 Business Rd
+    London, UK
+
+client:
+  name: "Client Company Ltd"
+  email: "client@example.com"
+  address: |
+    123 Business Street
+    London, UK
+
+payment:
+  terms_days: 30
+
+items:
+  - description: "Website Development"
+    hours: 16.0
+    rate: 75.00
+  - description: "Bug Fixes and Testing"
+    hours: 4.5
+    rate: 75.00
+
+tax:
+  enabled: false
+  rate: 0.0
+  label: "VAT"
+
+notes: "Payment terms: Net 30 days"

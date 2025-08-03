@@ -1,0 +1,59 @@
+# Invoice with expenses and discount example
+# Shows how to handle expenses, reimbursables, and discounts
+
+currency: "GBP"
+
+company:
+  name: "Acme Solutions"
+  email: "example@acme.com"
+  address: |
+    123 Business Rd
+    London, UK
+
+client:
+  name: "Enterprise Client Ltd"
+  email: "accounts@enterprise.com"
+  address: |
+    456 Corporate Ave
+    Manchester, UK
+
+project:
+  name: "Mobile App Development"
+  po_number: "PO-ENT-2025-045"
+
+payment:
+  terms_days: 14  # Shorter payment terms for this client
+
+items:
+  - description: "Mobile App Development (iOS)"
+    hours: 20.0
+    rate: 85.00
+  - description: "Mobile App Development (Android)"
+    hours: 18.5
+    rate: 85.00
+
+expenses:
+  - description: "Apple Developer Program"
+    amount: 99.00
+  - description: "Google Play Console"
+    amount: 25.00
+  - description: "Testing Device"
+    amount: 299.00
+
+discount:
+  type: "fixed"
+  value: 100.00
+  reason: "Volume discount"
+
+tax:
+  enabled: false
+  rate: 0.0
+  label: "VAT"
+
+notes: |
+  Payment terms: Net 14 days
+  All expenses are reimbursable costs incurred for this project.
+
+payment_details: |
+  Bank transfer preferred
+  Reference: Mobile App Project

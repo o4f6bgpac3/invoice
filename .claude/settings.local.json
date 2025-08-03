@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(go mod:*)",
+      "Bash(go build:*)",
+      "Bash(go get:*)",
+      "Bash(go install:*)",
+      "Bash(templ generate:*)",
+      "WebFetch(domain:gotenberg.dev)",
+      "Bash(mv:*)",
+      "Bash(ls:*)",
+      "Bash(rm:*)",
+      "WebFetch(domain:templ.guide)",
+      "Bash(./invoice generate:*)"
+    ],
+    "deny": []
+  }
+}

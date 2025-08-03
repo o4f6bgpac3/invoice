@@ -1,0 +1,83 @@
+# Complete example invoice configuration with all features
+# This demonstrates all available options and settings
+
+# Currency (defaults to GBP if not specified)
+currency: "GBP"
+
+# Your company information
+company:
+  name: "Acme Solutions"
+  email: "example@acme.com"
+  address: |
+    123 Business Rd
+    London, UK
+  phone: "+44 XXXX XXX XXX"
+  website: "https://example.com"
+  logo: "assets/logo.png"  # Optional: path to logo file
+
+# Client information
+client:
+  name: "Acme Corporation Ltd"
+  email: "billing@acme.com"
+  address: |
+    123 Business Street
+    London, UK
+    EC1A 1BB
+  phone: "+44 20 7XXX XXXX"
+
+# Project information (all optional)
+project:
+  name: "E-commerce Platform Development"
+  po_number: "PO-2025-001"
+  reference: "Project Alpha Phase 2"
+
+# Payment terms
+payment:
+  terms_days: 30  # Due date will be auto-calculated as invoice_date + 30 days
+  # Alternative: specify exact due date
+  # due_date: "2025-02-14"
+
+# Work items (hourly billing)
+items:
+  - description: "Frontend Development - React Components"
+    hours: 8.5      # Supports fractional hours
+    rate: 75.00
+  - description: "API Integration and Testing"
+    hours: 3.25
+    rate: 80.00
+  - description: "Database Design and Migration"
+    hours: 6.0
+    rate: 70.00
+
+# Expenses and reimbursables (optional)
+expenses:
+  - description: "Software License - Development Tools"
+    amount: 50.00
+  - description: "Cloud Infrastructure Costs"
+    amount: 125.50
+
+# Discount (optional)
+discount:
+  type: "percentage"    # "percentage" or "fixed"
+  value: 10.0          # 10% discount or £10.00 if type is "fixed"
+  reason: "Early payment discount"
+
+# Tax configuration
+tax:
+  enabled: false       # Set to true when VAT registered
+  rate: 20.0          # 20% VAT rate (when enabled)
+  label: "VAT"        # Could be "Tax" for other jurisdictions
+
+# Optional notes
+notes: |
+  Payment terms: Net 30 days
+  Late payment may incur charges as per our terms of service.
+
+# Payment details
+payment_details: |
+  Preferred payment method: Bank transfer
+  
+  Sort code: XX-XX-XX
+  Account number: XXXXXXXX
+  
+  Alternative: PayPal to hello@acme.com

@@ -1,0 +1,552 @@
+package templates
+
+import (
+	"github.com/o4f6bgpac3/invoice/internal/config"
+	"time"
+)
+
+
+// ProfessionalInvoiceData contains data for professional theme
+type ProfessionalInvoiceData struct {
+	ProcessedInvoice *config.ProcessedInvoice
+	GeneratedAt     time.Time
+}
+
+// ProfessionalInvoice renders the professional themed invoice
+templ ProfessionalInvoice(data *ProfessionalInvoiceData) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>Invoice { data.ProcessedInvoice.InvoiceNumber }</title>
+			
+			<!-- Google Fonts -->
+			<link rel="preconnect" href="https://fonts.googleapis.com"/>
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+			<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+			
+			@ProfessionalStyles()
+		</head>
+		<body>
+			<div class="invoice-container">
+				<div class="invoice-content">
+					@ProfessionalHeader(data)
+					@ProfessionalDetails(data)
+					@ProfessionalWorkItems(data)
+					if len(data.ProcessedInvoice.Config.Expenses) > 0 {
+						@ProfessionalExpenses(data)
+					}
+				</div>
+				<div class="invoice-bottom">
+					@ProfessionalTotals(data)
+					@ProfessionalFooter(data)
+				</div>
+			</div>
+		</body>
+	</html>
+}
+
+// ProfessionalStyles contains the professional theme CSS
+templ ProfessionalStyles() {
+	<style>
+		/* Reset and base styles */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		
+		body {
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+			font-size: 13px;
+			line-height: 1.4;
+			color: #0F172A;
+			background-color: #FFFFFF;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+		}
+		
+		.invoice-container {
+			max-width: 850px;
+			margin: 0 auto;
+			padding: 15px;
+			background: #FFFFFF;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+		
+		/* Ultra-compact professional header */
+		.invoice-header {
+			background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+			color: #FFFFFF;
+			padding: 12px;
+			border-radius: 4px;
+			margin-bottom: 12px;
+			box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+		}
+		
+		.header-content {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 16px;
+			align-items: center;
+		}
+		
+		.company-section {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+		
+		.company-info h1 {
+			font-size: 22px;
+			font-weight: 700;
+			margin-bottom: 2px;
+			letter-spacing: -0.025em;
+		}
+		
+		.company-details {
+			font-size: 12px;
+			opacity: 0.9;
+			line-height: 1.3;
+		}
+		
+		.invoice-meta {
+			text-align: right;
+		}
+		
+		.invoice-number {
+			font-size: 22px;
+			font-weight: 700;
+			margin-bottom: 6px;
+			letter-spacing: -0.025em;
+		}
+		
+		.invoice-dates {
+			font-size: 12px;
+			opacity: 0.9;
+		}
+		
+		/* Single-line compact info */
+		.info-section {
+			display: flex;
+			gap: 12px;
+			margin-bottom: 12px;
+		}
+		
+		.info-card {
+			background: #F8FAFC;
+			padding: 8px;
+			border-radius: 4px;
+			border: 1px solid #F1F5F9;
+			flex: 1;
+		}
+		
+		.info-card h3 {
+			font-size: 15px;
+			font-weight: 600;
+			color: #1E40AF;
+			margin-bottom: 8px;
+			border-bottom: 1px solid #DBEAFE;
+			padding-bottom: 4px;
+		}
+		
+		.client-name {
+			font-weight: 500;
+			font-size: 14px;
+			margin-bottom: 2px;
+		}
+		
+		.contact-info {
+			color: #475569;
+			font-size: 12px;
+			line-height: 1.3;
+		}
+		
+		/* Main content area */
+		.invoice-content {
+			flex: 1;
+		}
+
+		/* Bottom section that gets pushed down */
+		.invoice-bottom {
+			margin-top: auto;
+		}
+
+		/* Compact tables */
+		.table-section {
+			margin-bottom: 12px;
+		}
+		
+		.section-title {
+			font-size: 15px;
+			font-weight: 600;
+			color: #0F172A;
+			margin-bottom: 6px;
+			padding-bottom: 2px;
+			border-bottom: 1px solid #E2E8F0;
+		}
+		
+		.modern-table {
+			width: 100%;
+			border-collapse: collapse;
+			background: #FFFFFF;
+			border-radius: 6px;
+			overflow: hidden;
+			border: 1px solid #E2E8F0;
+		}
+		
+		.modern-table th {
+			background: #F8FAFC;
+			color: #0F172A;
+			font-weight: 600;
+			font-size: 10px;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			padding: 8px;
+			border-bottom: 1px solid #E2E8F0;
+		}
+		
+		.modern-table td {
+			padding: 8px;
+			border-bottom: 1px solid #F1F5F9;
+			vertical-align: top;
+		}
+
+		/* Specific column alignment */
+		.modern-table th:nth-child(2),
+		.modern-table th:nth-child(3),
+		.modern-table th:nth-child(4) {
+			text-align: right;
+		}
+		
+		.modern-table tbody tr:nth-child(even) {
+			background: #F9FAFB;
+		}
+		
+		.modern-table tbody tr:hover {
+			background: #F8FAFC;
+		}
+		
+		.amount-cell {
+			text-align: right;
+			font-weight: 500;
+			font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+		}
+		
+		.description-cell {
+			font-weight: 400;
+		}
+		
+		.hours-cell {
+			text-align: center;
+			font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+		}
+		
+		/* Compact totals section */
+		.totals-section {
+			background: #F1F5F9;
+			border-radius: 4px;
+			padding: 8px;
+			margin-bottom: 20px;
+			border: 1px solid #E2E8F0;
+		}
+		
+		.totals-grid {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 12px;
+			max-width: 400px;
+			margin-left: auto;
+		}
+		
+		.total-row {
+			display: contents;
+		}
+		
+		.total-label {
+			font-weight: 500;
+			color: #475569;
+		}
+		
+		.total-amount {
+			text-align: right;
+			font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+			font-weight: 500;
+		}
+		
+		.total-final {
+			border-top: 2px solid #1E40AF;
+			padding-top: 12px;
+			margin-top: 8px;
+		}
+		
+		.total-final .total-label {
+			font-size: 18px;
+			font-weight: 700;
+			color: #0F172A;
+		}
+		
+		.total-final .total-amount {
+			font-size: 18px;
+			font-weight: 700;
+			color: #1E40AF;
+		}
+		
+		/* Compact footer with spacing */
+		.invoice-footer {
+			background: #F8FAFC;
+			padding: 8px;
+			border-radius: 4px;
+			border: 1px solid #F1F5F9;
+			margin-top: 0px;
+		}
+		
+		.footer-section {
+			margin-bottom: 6px;
+		}
+		
+		.footer-section:last-child {
+			margin-bottom: 0;
+		}
+		
+		.footer-title {
+			font-weight: 600;
+			color: #0F172A;
+			margin-bottom: 2px;
+			font-size: 12px;
+		}
+		
+		.footer-content {
+			color: #475569;
+			font-size: 11px;
+			line-height: 1.4;
+			white-space: pre-line;
+		}
+		
+		/* Logo styling */
+		.company-logo {
+			max-width: 120px;
+			max-height: 48px;
+			filter: brightness(0) invert(1);
+		}
+		
+		/* Ultra-compact print optimizations */
+		@media print {
+			body {
+				margin: 0;
+				padding: 0;
+			}
+			
+			.invoice-container {
+				margin: 0;
+				padding: 10px;
+				box-shadow: none;
+			}
+			
+			.invoice-header {
+				background: #1E40AF !important;
+				-webkit-print-color-adjust: exact;
+				color-adjust: exact;
+			}
+			
+			.modern-table {
+				box-shadow: none;
+			}
+		}
+		
+		/* Responsive design */
+		@media (max-width: 768px) {
+			.header-content {
+				flex-direction: column;
+				gap: 16px;
+			}
+			
+			.invoice-meta {
+				text-align: left;
+			}
+			
+			.info-section {
+				grid-template-columns: 1fr;
+				gap: 16px;
+			}
+			
+			.modern-table {
+				font-size: 12px;
+			}
+			
+			.modern-table th,
+			.modern-table td {
+				padding: 8px;
+			}
+		}
+	</style>
+}
+
+// ProfessionalHeader renders the header with gradient background
+templ ProfessionalHeader(data *ProfessionalInvoiceData) {
+	<div class="invoice-header">
+		<div class="header-content">
+			<div class="company-section">
+				if data.ProcessedInvoice.Config.Company.Logo != "" {
+					<img src={ data.ProcessedInvoice.Config.Company.Logo } alt="Company Logo" class="company-logo"/>
+				}
+				<div class="company-info">
+					<h1>{ data.ProcessedInvoice.Config.Company.Name }</h1>
+					<div class="company-details">
+						<div>{ data.ProcessedInvoice.Config.Company.Email }</div>
+						if data.ProcessedInvoice.Config.Company.Phone != "" {
+							<div>{ data.ProcessedInvoice.Config.Company.Phone }</div>
+						}
+						if data.ProcessedInvoice.Config.Company.Website != "" {
+							<div>{ data.ProcessedInvoice.Config.Company.Website }</div>
+						}
+						<div style="white-space: pre-line; margin-top: 4px;">{ data.ProcessedInvoice.Config.Company.Address }</div>
+					</div>
+				</div>
+			</div>
+			<div class="invoice-meta">
+				<div class="invoice-number">Invoice { data.ProcessedInvoice.InvoiceNumber }</div>
+				<div class="invoice-dates">
+					<div>Date: { data.ProcessedInvoice.InvoiceDate.Format("2 January 2006") }</div>
+					<div>Due: { formatDueDate(data.ProcessedInvoice) }</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+// ProfessionalDetails renders client and project information in cards
+templ ProfessionalDetails(data *ProfessionalInvoiceData) {
+	<div class="info-section">
+		<div class="info-card">
+			<h3>Bill To</h3>
+			<div class="client-name">{ data.ProcessedInvoice.Config.Client.Name }</div>
+			<div class="contact-info">
+				<div>{ data.ProcessedInvoice.Config.Client.Email }</div>
+				if data.ProcessedInvoice.Config.Client.Phone != "" {
+					<div>{ data.ProcessedInvoice.Config.Client.Phone }</div>
+				}
+				<div style="white-space: pre-line; margin-top: 8px;">{ data.ProcessedInvoice.Config.Client.Address }</div>
+			</div>
+		</div>
+		
+		if data.ProcessedInvoice.Config.Project != nil {
+			<div class="info-card">
+				<h3>Project Details</h3>
+				if data.ProcessedInvoice.Config.Project.Name != "" {
+					<div class="client-name">{ data.ProcessedInvoice.Config.Project.Name }</div>
+				}
+				<div class="contact-info">
+					if data.ProcessedInvoice.Config.Project.PONumber != "" {
+						<div><strong>PO Number:</strong> { data.ProcessedInvoice.Config.Project.PONumber }</div>
+					}
+					if data.ProcessedInvoice.Config.Project.Reference != "" {
+						<div><strong>Reference:</strong> { data.ProcessedInvoice.Config.Project.Reference }</div>
+					}
+				</div>
+			</div>
+		}
+	</div>
+}
+
+// ProfessionalWorkItems renders the work items table
+templ ProfessionalWorkItems(data *ProfessionalInvoiceData) {
+	<div class="table-section">
+		<h2 class="section-title">Work Items</h2>
+		<table class="modern-table">
+			<thead>
+				<tr>
+					<th>Description</th>
+					<th style="width: 100px;">Hours</th>
+					<th style="width: 120px;">Rate</th>
+					<th style="width: 120px;">Amount</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, item := range data.ProcessedInvoice.Config.Items {
+					<tr>
+						<td class="description-cell">{ item.Description }</td>
+						<td class="hours-cell">{ formatHours(item.Hours) }</td>
+						<td class="amount-cell">{ formatCurrency(item.Rate, data.ProcessedInvoice.Config.Currency) }</td>
+						<td class="amount-cell">{ formatCurrency(item.Hours * item.Rate, data.ProcessedInvoice.Config.Currency) }</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
+
+// ProfessionalExpenses renders the expenses table
+templ ProfessionalExpenses(data *ProfessionalInvoiceData) {
+	<div class="table-section">
+		<h2 class="section-title">Expenses & Reimbursables</h2>
+		<table class="modern-table">
+			<thead>
+				<tr>
+					<th>Description</th>
+					<th style="width: 120px;">Amount</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, expense := range data.ProcessedInvoice.Config.Expenses {
+					<tr>
+						<td class="description-cell">{ expense.Description }</td>
+						<td class="amount-cell">{ formatCurrency(expense.Amount, data.ProcessedInvoice.Config.Currency) }</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
+
+// ProfessionalTotals renders the professional totals section
+templ ProfessionalTotals(data *ProfessionalInvoiceData) {
+	<div class="totals-section">
+		<div class="totals-grid">
+			<div class="total-row">
+				<span class="total-label">Subtotal</span>
+				<span class="total-amount">{ formatCurrency(data.ProcessedInvoice.WorkSubtotal + data.ProcessedInvoice.ExpenseSubtotal, data.ProcessedInvoice.Config.Currency) }</span>
+			</div>
+			
+			if data.ProcessedInvoice.Config.Discount != nil && data.ProcessedInvoice.DiscountAmount > 0 {
+				<div class="total-row">
+					<span class="total-label">Discount ({ data.ProcessedInvoice.Config.Discount.Reason })</span>
+					<span class="total-amount">-{ formatCurrency(data.ProcessedInvoice.DiscountAmount, data.ProcessedInvoice.Config.Currency) }</span>
+				</div>
+			}
+			
+			if data.ProcessedInvoice.Config.Tax.Enabled && data.ProcessedInvoice.TaxAmount > 0 {
+				<div class="total-row">
+					<span class="total-label">{ data.ProcessedInvoice.Config.Tax.Label } ({ formatFloat(data.ProcessedInvoice.Config.Tax.Rate) }%)</span>
+					<span class="total-amount">{ formatCurrency(data.ProcessedInvoice.TaxAmount, data.ProcessedInvoice.Config.Currency) }</span>
+				</div>
+			}
+			
+			<div class="total-row total-final">
+				<span class="total-label">Total</span>
+				<span class="total-amount">{ formatCurrency(data.ProcessedInvoice.Total, data.ProcessedInvoice.Config.Currency) }</span>
+			</div>
+		</div>
+	</div>
+}
+
+// ProfessionalFooter renders the footer with notes and payment details
+templ ProfessionalFooter(data *ProfessionalInvoiceData) {
+	<div class="invoice-footer">
+		if data.ProcessedInvoice.Config.Notes != "" {
+			<div class="footer-section">
+				<div class="footer-title">Notes</div>
+				<div class="footer-content">{ data.ProcessedInvoice.Config.Notes }</div>
+			</div>
+		}
+		if data.ProcessedInvoice.Config.PaymentDetails != "" {
+			<div class="footer-section">
+				<div class="footer-title">Payment Information</div>
+				<div class="footer-content">{ data.ProcessedInvoice.Config.PaymentDetails }</div>
+			</div>
+		}
+	</div>
+}
